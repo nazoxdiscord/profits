@@ -1,0 +1,1243 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPIN’SHOP — Profits</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#080a0e;
+  --panel:#11151d;
+  --panel2:#171d28;
+  --purple:#a56cff;
+  --purple2:#713cff;
+  --green:#39ef9a;
+  --text:#f5f5fa;
+  --muted:#9da5b5;
+  --line:#282d3b;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  padding:25px 15px 50px;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',Arial,sans-serif;
+  overflow-x:hidden;
+  line-height:1.6;
+  isolation:isolate;
+}
+
+.background-glow {
+  position:fixed;
+  width:450px;
+  height:450px;
+  border-radius:50%;
+  filter:blur(130px);
+  opacity:.14;
+  pointer-events:none;
+  z-index:-1;
+  animation:glowMove 12s ease-in-out infinite alternate;
+}
+
+.glow1 {
+  background:#743cff;
+  top:-150px;
+  left:-150px;
+}
+
+.glow2 {
+  background:#12d98c;
+  bottom:-180px;
+  right:-150px;
+  animation-delay:3s;
+}
+
+@keyframes glowMove {
+  0% { transform:translate(0,0) scale(1); }
+  100% { transform:translate(100px,80px) scale(1.3); }
+}
+
+.particles {
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:-1;
+}
+
+.particle {
+  position:absolute;
+  width:3px;
+  height:3px;
+  background:#b48aff;
+  border-radius:50%;
+  opacity:.5;
+  animation:particleFloat linear infinite;
+}
+
+@keyframes particleFloat {
+  from {
+    transform:translateY(105vh);
+    opacity:0;
+  }
+  15% { opacity:.5; }
+  85% { opacity:.5; }
+  to {
+    transform:translateY(-10vh);
+    opacity:0;
+  }
+}
+
+.container {
+  max-width:1050px;
+  margin:auto;
+  position:relative;
+  z-index:1;
+}
+
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
+  gap:10px;
+}
+
+.logo {
+  font-size:29px;
+  font-weight:900;
+  letter-spacing:-1.5px;
+  color:white;
+}
+
+.logo span {
+  color:var(--purple);
+}
+
+.tag {
+  color:#c7a8ff;
+  background:rgba(145,90,220,.1);
+  border:1px solid #7650b8;
+  border-radius:30px;
+  padding:9px 13px;
+  font-size:11px;
+  font-weight:800;
+}
+
+.subtitle {
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:25px;
+}
+
+.layout {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  align-items:start;
+}
+
+.panel {
+  background:linear-gradient(145deg,#171c28,#10141b);
+  border:1px solid #282d3b;
+  border-radius:15px;
+  padding:21px;
+  margin-bottom:20px;
+  box-shadow:0 12px 35px #0005;
+  transition:border-color .3s,transform .3s;
+}
+
+.panel:hover {
+  border-color:#45405b;
+}
+
+h2 {
+  font-size:18px;
+  font-weight:800;
+  margin:0 0 18px;
+  letter-spacing:-.3px;
+}
+
+label {
+  display:block;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:600;
+  margin-bottom:8px;
+}
+
+input {
+  width:100%;
+  padding:14px;
+  border:1px solid #303747;
+  background:#0c1119;
+  color:white;
+  border-radius:9px;
+  font-family:inherit;
+  font-size:15px;
+  outline:none;
+  transition:.3s;
+}
+
+input:focus {
+  border-color:var(--purple);
+  box-shadow:0 0 15px #a56cff22;
+}
+
+.field {
+  margin-bottom:15px;
+}
+
+.fields {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+button {
+  cursor:pointer;
+  border:0;
+  border-radius:9px;
+  padding:14px;
+  font-family:inherit;
+  font-weight:800;
+  font-size:14px;
+  transition:.3s;
+}
+
+button:hover {
+  filter:brightness(1.12);
+  transform:translateY(-3px);
+}
+
+button:disabled {
+  opacity:.6;
+  cursor:wait;
+  transform:none;
+}
+
+.primary {
+  width:100%;
+  color:white;
+  background:linear-gradient(110deg,#7844db,#a36aff,#7545d9);
+  background-size:200% auto;
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 5px 25px #8249e933;
+  animation:buttonGradient 4s linear infinite;
+}
+
+@keyframes buttonGradient {
+  to { background-position:200% center; }
+}
+
+.secondary {
+  background:#202738;
+  border:1px solid #394258;
+  color:white;
+}
+
+.danger {
+  background:#321d2b;
+  border:1px solid #67334b;
+  color:#ffb6c4;
+}
+
+.actions {
+  display:flex;
+  gap:10px;
+  margin-top:12px;
+}
+
+.actions button {
+  flex:1;
+}
+
+.hint {
+  font-size:12px;
+  color:#858d9d;
+  line-height:1.7;
+  margin-top:13px;
+}
+
+.history {
+  margin-top:20px;
+  border-top:1px solid #282d3b;
+  padding-top:16px;
+}
+
+.history > strong {
+  font-size:14px;
+  font-weight:800;
+}
+
+.entry {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 0;
+  border-bottom:1px solid #272d3b;
+  font-size:13px;
+}
+
+.entry strong {
+  color:var(--green);
+  white-space:nowrap;
+}
+
+.empty {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.preview-panel {
+  padding:15px;
+}
+
+.preview-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:13px;
+}
+
+.preview-head h2 {
+  font-size:16px;
+  margin:0;
+}
+
+.preview-head span {
+  color:var(--muted);
+  font-size:10px;
+  font-weight:700;
+}
+
+.share-card {
+  width:100%;
+  aspect-ratio:12/7;
+  overflow:hidden;
+  border-radius:13px;
+  padding:5%;
+  position:relative;
+  background:
+    radial-gradient(circle at 5% 0%,#302044,transparent 40%),
+    radial-gradient(circle at 100% 100%,#123b30,transparent 40%),
+    #0c1119;
+  border:1px solid #45405b;
+}
+
+.card-content {
+  height:100%;
+  display:flex;
+  flex-direction:column;
+}
+
+.card-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.card-logo {
+  font-size:clamp(15px,2.4vw,25px);
+  font-weight:900;
+  letter-spacing:-1px;
+}
+
+.card-logo span {
+  color:var(--purple);
+}
+
+.live {
+  font-size:clamp(8px,1vw,11px);
+  color:var(--green);
+  background:#39ef9a12;
+  border:1px solid #39ef9a55;
+  padding:6px 9px;
+  border-radius:30px;
+  font-weight:800;
+}
+
+.card-date {
+  color:#9da5b5;
+  font-size:clamp(9px,1.3vw,13px);
+  margin-top:6%;
+}
+
+.balance-label {
+  color:#9da5b5;
+  font-size:clamp(10px,1.5vw,14px);
+  margin-top:3%;
+  font-weight:600;
+}
+
+.balance {
+  color:var(--green);
+  font-weight:900;
+  font-size:clamp(30px,6.5vw,65px);
+  letter-spacing:-2px;
+  overflow-wrap:anywhere;
+  line-height:1.15;
+  text-shadow:0 0 20px #39ef9a22;
+}
+
+.card-note {
+  color:#c5cbd6;
+  font-size:clamp(10px,1.3vw,14px);
+  line-height:1.5;
+  margin-top:12px;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
+
+.card-footer {
+  display:flex;
+  justify-content:space-between;
+  color:#858d9d;
+  font-size:clamp(9px,1vw,12px);
+  margin-top:auto;
+  padding-top:15px;
+}
+
+.card-footer strong {
+  color:#c5cbd6;
+}
+
+.calculator {
+  margin-top:20px;
+}
+
+.calc-display {
+  background:#0c1119;
+  border:1px solid #303747;
+  border-radius:9px;
+  padding:17px;
+  font-size:25px;
+  font-weight:800;
+  color:var(--green);
+  text-align:right;
+  min-height:60px;
+  overflow-x:auto;
+  white-space:nowrap;
+  margin-bottom:12px;
+}
+
+.calc-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+}
+
+.calc-grid button {
+  background:#202738;
+  color:white;
+  border:1px solid #394258;
+  font-size:17px;
+  padding:15px 5px;
+}
+
+.calc-grid button:hover {
+  border-color:var(--purple);
+  background:#292d40;
+}
+
+.calc-grid .op {
+  background:#29203b;
+  color:#c7a8ff;
+  border-color:#49365f;
+}
+
+.calc-grid .clear {
+  color:#ff9eae;
+  background:#321d2b;
+  border-color:#67334b;
+}
+
+.calc-grid .equal {
+  background:linear-gradient(110deg,#7844db,#a36aff);
+  color:white;
+  border:0;
+}
+
+footer {
+  text-align:center;
+  color:#858d9d;
+  font-size:11px;
+  font-weight:600;
+  margin-top:20px;
+}
+
+footer strong {
+  color:var(--purple);
+}
+
+@media(max-width:750px) {
+  .layout {
+    grid-template-columns:1fr;
+  }
+
+  .container {
+    max-width:550px;
+  }
+
+  .share-card {
+    border-radius:13px;
+  }
+}
+
+@media(max-width:380px) {
+  .fields {
+    grid-template-columns:1fr;
+  }
+
+  .actions {
+    flex-direction:column;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-glow glow1"></div>
+<div class="background-glow glow2"></div>
+<div class="particles" id="particles"></div>
+
+<div class="container">
+
+<header>
+  <div class="logo">✦ SPIN’<span>SHOP</span></div>
+  <div class="tag">PROFITS</div>
+</header>
+
+<p class="subtitle">
+Suivez les bénéfices de votre serveur Discord.
+</p>
+
+<div class="layout">
+
+<div>
+<section class="panel">
+
+<h2>Gestion du solde</h2>
+
+<div class="field">
+<label>Solde Actuel (€)</label>
+<input id="startingBalance" type="number" min="0" step="0.01" value="0">
+</div>
+
+<div class="field">
+<label>Date du bénéfice</label>
+<input id="gainDate" type="date">
+</div>
+
+<div class="field">
+<label>Note facultative</label>
+<input id="gainNote" type="text" placeholder="Ex. Commande 250 membres">
+</div>
+
+<div class="actions">
+<button class="secondary" id="saveImage">↓ Enregistrer l'image</button>
+<button class="danger" id="resetAll">Réinitialiser</button>
+</div>
+
+<p class="hint">
+Les données sont conservées dans le navigateur de cet appareil.
+L'image téléchargée peut être envoyée directement sur Discord.
+</p>
+
+<div class="history">
+<strong>Derniers bénéfices</strong>
+<div id="historyList" class="empty" style="margin-top:12px">
+Aucun bénéfice enregistré.
+</div>
+</div>
+
+</section>
+</div>
+
+<div>
+
+<section class="panel preview-panel">
+
+<div class="preview-head">
+<h2>Aperçu de l'image</h2>
+<span>FORMAT RECTANGLE</span>
+</div>
+
+<div class="share-card" id="shareCard">
+
+<div class="card-content">
+
+<div class="card-top">
+<div class="card-logo">✦ SPIN’<span>SHOP</span></div>
+<div class="live">● PROFITS</div>
+</div>
+
+<div class="card-date" id="cardDate"></div>
+
+<div class="balance-label">SOLDE ACTUEL</div>
+<div class="balance" id="cardBalance">0,00 €</div>
+
+<div class="card-note" id="cardNote"></div>
+
+<div class="card-footer">
+<span>Gestion des bénéfices</span>
+<strong>SPIN’SHOP</strong>
+</div>
+
+</div>
+</div>
+
+</section>
+
+<section class="panel calculator">
+
+<h2>Calculatrice de bénéfices</h2>
+
+<div class="calc-display" id="calcDisplay">0</div>
+
+<div class="calc-grid">
+<button class="clear" data-key="C">C</button>
+<button data-key="(">(</button>
+<button data-key=")">)</button>
+<button class="op" data-key="/">÷</button>
+
+<button data-key="7">7</button>
+<button data-key="8">8</button>
+<button data-key="9">9</button>
+<button class="op" data-key="*">×</button>
+
+<button data-key="4">4</button>
+<button data-key="5">5</button>
+<button data-key="6">6</button>
+<button class="op" data-key="-">−</button>
+
+<button data-key="1">1</button>
+<button data-key="2">2</button>
+<button data-key="3">3</button>
+<button class="op" data-key="+">+</button>
+
+<button data-key="0">0</button>
+<button data-key=".">.</button>
+<button data-key="BACK">⌫</button>
+<button class="equal" data-key="=">=</button>
+</div>
+
+<p class="hint">
+Calculez vos futurs bénéfices avec cette calculatrice.
+</p>
+
+</section>
+</div>
+</div>
+
+<footer>✦ <strong>SPIN’SHOP</strong> · PROFITS</footer>
+
+</div>
+
+<script>
+(() => {
+"use strict";
+
+const $ = id => document.getElementById(id);
+const STORAGE = "spinshop_benefits_v3";
+
+/* PARTICULES ANIMÉES */
+
+const particleContainer = $("particles");
+
+for(let i = 0; i < 28; i++) {
+  const particle = document.createElement("span");
+
+  particle.className = "particle";
+  particle.style.left = Math.random() * 100 + "%";
+  particle.style.animationDuration = (8 + Math.random() * 15) + "s";
+  particle.style.animationDelay = (-Math.random() * 20) + "s";
+  particle.style.opacity = (0.15 + Math.random() * 0.4);
+
+  particleContainer.appendChild(particle);
+}
+
+function localISO(date = new Date()) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth()+1).padStart(2,"0");
+  const d = String(date.getDate()).padStart(2,"0");
+  return `${y}-${m}-${d}`;
+}
+
+function parseDate(value) {
+  const [y,m,d] = value.split("-").map(Number);
+  return new Date(y,m-1,d,12);
+}
+
+function toAmount(value) {
+  if(typeof value === "number") {
+    return Number.isFinite(value) ? value : 0;
+  }
+
+  const cleaned = String(value ?? "")
+    .replace(/\s/g,"")
+    .replace(/€/g,"")
+    .replace(",", ".");
+
+  const number = Number(cleaned);
+
+  return Number.isFinite(number) ? number : 0;
+}
+
+let state = {start:0,entries:[]};
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE));
+
+  if(saved && Array.isArray(saved.entries)) {
+    state = {
+      start:toAmount(saved.start),
+      entries:saved.entries.map(e => ({
+        ...e,
+        amount:toAmount(e.amount),
+        note:String(e.note || ""),
+        date:String(e.date || "")
+      })).filter(e =>
+        e.date && /^\d{4}-\d{2}-\d{2}$/.test(e.date)
+      )
+    };
+  }
+} catch(e) {
+  state = {start:0,entries:[]};
+}
+
+$("startingBalance").value = state.start;
+$("gainDate").value = localISO();
+
+const money = n => toAmount(n).toLocaleString("fr-FR",{
+  minimumFractionDigits:2,
+  maximumFractionDigits:2
+})+" €";
+
+function saveData() {
+  try {
+    localStorage.setItem(STORAGE,JSON.stringify(state));
+  } catch(e) {
+    console.warn("Sauvegarde impossible",e);
+  }
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+
+function getTotals() {
+  const selectedDate = $("gainDate").value || localISO();
+
+  const total = state.start + state.entries.reduce(
+    (sum,e) => sum + toAmount(e.amount),0
+  );
+
+  return {selectedDate,total};
+}
+
+/* ACTUALISATION */
+
+function render() {
+
+  state.start = Math.max(
+    0,
+    toAmount($("startingBalance").value)
+  );
+
+  const {selectedDate,total} = getTotals();
+
+  $("cardDate").textContent =
+    parseDate(selectedDate).toLocaleDateString("fr-FR",{
+      weekday:"long",
+      day:"2-digit",
+      month:"long",
+      year:"numeric"
+    }).toUpperCase();
+
+  $("cardBalance").textContent = money(total);
+
+  // NOTE FACULTATIVE : AFFICHAGE DIRECT
+
+  const note = $("gainNote").value.trim();
+
+  $("cardNote").textContent = note;
+
+  // HISTORIQUE EXISTANT
+
+  const entries = [...state.entries]
+    .sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id)
+    .slice(0,10);
+
+  $("historyList").innerHTML = entries.length
+    ? entries.map(e=>`
+      <div class="entry">
+        <span>
+          ${parseDate(e.date).toLocaleDateString("fr-FR")}
+          · ${escapeHTML(e.note||"Bénéfice")}
+        </span>
+        <strong>+${money(e.amount)}</strong>
+      </div>
+    `).join("")
+    : '<div class="empty">Aucun bénéfice enregistré.</div>';
+
+  saveData();
+}
+
+/* ACTUALISATION AUTOMATIQUE */
+
+$("gainDate").addEventListener("change",render);
+$("startingBalance").addEventListener("input",render);
+$("gainNote").addEventListener("input",render);
+
+/* RÉINITIALISATION */
+
+$("resetAll").addEventListener("click",()=>{
+
+  if(!confirm("Voulez-vous vraiment supprimer tous les bénéfices et le solde ?")) {
+    return;
+  }
+
+  state = {start:0,entries:[]};
+
+  $("startingBalance").value=0;
+  $("gainNote").value="";
+  $("gainDate").value=localISO();
+
+  render();
+});
+
+/* CRÉATION DE L'IMAGE PNG 1200 X 700 */
+
+function roundedRect(ctx,x,y,w,h,r,fill,stroke) {
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.lineTo(x+w-r,y);
+  ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r);
+  ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h);
+  ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r);
+  ctx.quadraticCurveTo(x,y,x+r,y);
+  ctx.closePath();
+
+  ctx.fillStyle=fill;
+  ctx.fill();
+
+  if(stroke) {
+    ctx.strokeStyle=stroke;
+    ctx.stroke();
+  }
+}
+
+function createPNG() {
+
+  const canvas=document.createElement("canvas");
+  canvas.width=1200;
+  canvas.height=700;
+
+  const ctx=canvas.getContext("2d");
+
+  const gradient=ctx.createLinearGradient(0,0,1200,700);
+  gradient.addColorStop(0,"#241337");
+  gradient.addColorStop(.55,"#0c1119");
+  gradient.addColorStop(1,"#10382d");
+
+  ctx.fillStyle=gradient;
+  ctx.fillRect(0,0,1200,700);
+
+  // GRILLE DISCRÈTE
+
+  ctx.strokeStyle="#ffffff0b";
+  ctx.lineWidth=1;
+
+  for(let p=0;p<1200;p+=42) {
+    ctx.beginPath();
+    ctx.moveTo(p,0);
+    ctx.lineTo(p,700);
+    ctx.stroke();
+  }
+
+  for(let p=0;p<700;p+=42) {
+    ctx.beginPath();
+    ctx.moveTo(0,p);
+    ctx.lineTo(1200,p);
+    ctx.stroke();
+  }
+
+  const {selectedDate,total} = getTotals();
+
+  ctx.textBaseline="top";
+  ctx.textAlign="left";
+
+  // LOGO
+
+  ctx.font="900 55px Arial";
+  ctx.fillStyle="#f5f5fa";
+  ctx.fillText("✦ SPIN",75,55);
+
+  const logoWidth=ctx.measureText("✦ SPIN").width;
+
+  ctx.fillStyle="#a56cff";
+  ctx.fillText("’SHOP",75+logoWidth,55);
+
+  roundedRect(ctx,875,60,250,52,25,"#17372e","#39785d");
+
+  ctx.font="bold 20px Arial";
+  ctx.fillStyle="#39ef9a";
+  ctx.fillText("● PROFITS",910,75);
+
+  // DATE
+
+  ctx.font="22px Arial";
+  ctx.fillStyle="#9da5b5";
+
+  ctx.fillText(
+    parseDate(selectedDate).toLocaleDateString("fr-FR",{
+      weekday:"long",
+      day:"2-digit",
+      month:"long",
+      year:"numeric"
+    }).toUpperCase(),
+    75,145
+  );
+
+  // SOLDE ACTUEL
+
+  ctx.font="25px Arial";
+  ctx.fillStyle="#b7b0c7";
+  ctx.fillText("SOLDE ACTUEL",75,205);
+
+  const balanceText=money(total);
+  let balanceFont=100;
+
+  while(balanceFont>55) {
+    ctx.font=`900 ${balanceFont}px Arial`;
+
+    if(ctx.measureText(balanceText).width<=1050) break;
+
+    balanceFont-=5;
+  }
+
+  ctx.fillStyle="#39ef9a";
+  ctx.fillText(balanceText,75,255);
+
+  // NOTE FACULTATIVE
+
+  const noteText=$("gainNote").value.trim();
+
+  if(noteText) {
+
+    ctx.textAlign="left";
+    ctx.font="23px Arial";
+    ctx.fillStyle="#c5cbd6";
+    ctx.fillText("NOTE",75,390);
+
+    ctx.font="25px Arial";
+
+    const maxWidth=1050;
+    const words=noteText.split(/\s+/);
+    let line="";
+    let y=430;
+    const lineHeight=35;
+
+    words.forEach(word=>{
+
+      const test=line ? line+" "+word : word;
+
+      if(ctx.measureText(test).width>maxWidth && line) {
+        ctx.fillText(line,75,y);
+        line=word;
+        y+=lineHeight;
+      } else {
+        line=test;
+      }
+
+    });
+
+    if(line) {
+      ctx.fillText(line,75,y);
+    }
+  }
+
+  // PIED DE PAGE
+
+  ctx.font="20px Arial";
+  ctx.fillStyle="#858d9d";
+  ctx.textAlign="left";
+  ctx.fillText("Gestion des bénéfices",75,635);
+
+  ctx.font="bold 21px Arial";
+  ctx.fillStyle="#c5cbd6";
+  ctx.textAlign="right";
+  ctx.fillText("SPIN’SHOP",1125,635);
+
+  return canvas;
+}
+
+/* ENREGISTREMENT PNG */
+
+$("saveImage").addEventListener("click",async()=>{
+
+  const button=$("saveImage");
+
+  button.disabled=true;
+  button.textContent="Création de l'image...";
+
+  try {
+
+    const canvas=createPNG();
+
+    const blob=await new Promise(resolve=>{
+      canvas.toBlob(resolve,"image/png");
+    });
+
+    if(!blob) throw new Error("Création impossible");
+
+    const file=new File(
+      [blob],
+      "spinshop-benefices.png",
+      {type:"image/png"}
+    );
+
+    if(
+      navigator.share &&
+      navigator.canShare &&
+      navigator.canShare({files:[file]})
+    ) {
+
+      await navigator.share({
+        files:[file],
+        title:"Spin'Shop - Profits",
+        text:"Tableau de bord Spin'Shop"
+      });
+
+    } else {
+
+      const url=URL.createObjectURL(blob);
+      const link=document.createElement("a");
+
+      link.href=url;
+      link.download="spinshop-benefices.png";
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      setTimeout(()=>{
+        URL.revokeObjectURL(url);
+      },60000);
+    }
+
+  } catch(error) {
+
+    if(error.name!=="AbortError") {
+      alert("Impossible d'enregistrer l'image. Réessaie.");
+    }
+
+  } finally {
+
+    button.disabled=false;
+    button.textContent="↓ Enregistrer l'image";
+
+  }
+
+});
+
+/* CALCULATRICE */
+
+let expression="0";
+let finished=false;
+
+const display=$("calcDisplay");
+
+function updateCalculator() {
+  display.textContent=expression;
+}
+
+function calculate(input) {
+
+  const parts=input.match(/\d+(?:\.\d*)?|\.\d+|[+\-*/()]/g)||[];
+
+  if(parts.join("")!==input.replace(/\s/g,"")) {
+    throw new Error("Expression invalide");
+  }
+
+  let pos=0;
+
+  function factor() {
+
+    const t=parts[pos++];
+
+    if(t==="(") {
+      const value=addSub();
+
+      if(parts[pos++]!==")") {
+        throw new Error("Parenthèses incorrectes");
+      }
+
+      return value;
+    }
+
+    if(t==="-") return -factor();
+    if(t==="+") return factor();
+
+    const n=Number(t);
+
+    if(!Number.isFinite(n)) {
+      throw new Error("Nombre invalide");
+    }
+
+    return n;
+  }
+
+  function multiplyDivide() {
+
+    let value=factor();
+
+    while(parts[pos]==="*" || parts[pos]==="/") {
+
+      const op=parts[pos++];
+      const b=factor();
+
+      if(op==="/" && b===0) {
+        throw new Error("Division par zéro");
+      }
+
+      value=op==="*" ? value*b : value/b;
+    }
+
+    return value;
+  }
+
+  function addSub() {
+
+    let value=multiplyDivide();
+
+    while(parts[pos]==="+" || parts[pos]==="-") {
+
+      const op=parts[pos++];
+      const b=multiplyDivide();
+
+      value=op==="+" ? value+b : value-b;
+    }
+
+    return value;
+  }
+
+  if(parts.length===0) throw new Error("Expression vide");
+
+  const result=addSub();
+
+  if(pos!==parts.length || !Number.isFinite(result)) {
+    throw new Error("Calcul invalide");
+  }
+
+  return result;
+}
+
+document.querySelectorAll("[data-key]").forEach(button=>{
+
+  button.addEventListener("click",()=>{
+
+    const key=button.dataset.key;
+
+    if(key==="C") {
+      expression="0";
+      finished=false;
+    }
+
+    else if(key==="BACK") {
+
+      if(expression==="Erreur" || finished) {
+        expression="0";
+        finished=false;
+      } else {
+        expression=expression.length>1
+          ? expression.slice(0,-1)
+          : "0";
+      }
+
+    }
+
+    else if(key==="=") {
+
+      try {
+
+        const result=calculate(expression);
+
+        expression=String(
+          Math.round((result+Number.EPSILON)*10000)/10000
+        );
+
+      } catch(e) {
+        expression="Erreur";
+      }
+
+      finished=true;
+
+    }
+
+    else {
+
+      if(expression==="Erreur") expression="0";
+
+      if(finished) {
+
+        if(/[0-9.(]/.test(key)) {
+          expression="0";
+        }
+
+        finished=false;
+      }
+
+      if(expression==="0" && /[0-9]/.test(key)) {
+        expression=key;
+      } else {
+        expression+=key;
+      }
+
+    }
+
+    updateCalculator();
+
+  });
+
+});
+
+/* INITIALISATION */
+
+render();
+updateCalculator();
+
+})();
+</script>
+
+</body>
+</html>
